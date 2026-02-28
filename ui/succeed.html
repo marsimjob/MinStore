@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MinStore</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+
+    <script src="script.js"></script>
+</head>
+<body>
+    <!--TOPPER-->
+    <div class="topper">
+        <button class="active">Private</button>
+        <button>Company</button>
+    </div>
+
+    <!---HEADER-->
+    <header class="header">
+        <a href="index.html">
+        <svg xmlns="http://www.w3.org/2000/svg" cursor="pointer" width="280" height="80" viewBox="0 0 280 80">
+            <rect x="10" y="25" width="40" height="45" rx="4" fill="rgb(232, 171, 39)" stroke="rgb(37, 3, 3)" stroke-width="2.5"/>
+            <path d="M20 25 C20 12, 40 12, 40 25" fill="none" stroke="rgb(37, 3, 3)" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="30" y="55" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="rgb(37, 3, 3)" text-anchor="middle">M</text>
+            <text x="70" y="58" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="rgb(37, 3, 3)">
+                MinStore
+            </text>
+        </svg>
+        </a>
+       <a href="cart.html" class="cart-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" cursor="pointer" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgb(37, 3, 3)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"/>
+        <circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    <span class="cart-count">0</span>
+</a>
+    </header>
+    <div class="search-bar">
+        <label for="search" class="sr-only">Sök produkter</label>
+        <input type="text" id="search" placeholder="Sök produkter...">
+        <button>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="rgb(232, 171, 39)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+        </button>
+    </div>
+
+    <!--NAVIGATIONSBAR-->
+    <nav>
+        <ul class="navigation">
+            <li class="dropdown">
+                Home
+                <div class="dropdown-content">
+                    <a href="#">News</a>
+                    <a href="#">Deals</a>
+                    <a href="#">Customer Service</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                Multimedia
+                <div class="dropdown-content">
+                    <a href="#">TV & Screens</a>
+                    <a href="#">Audio & Headphones</a>
+                    <a href="#">Cameras</a>
+                    <a href="#">Streaming</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                Electronics
+                <div class="dropdown-content">
+                    <a href="#">Computers & Laptops</a>
+                    <a href="#">Phones & Tablets</a>
+                    <a href="#">Cables & Accessories</a>
+                    <a href="#">Smart Home</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                Construction
+                <div class="dropdown-content">
+                    <a href="#">Tools</a>
+                    <a href="#">Building & Lumber</a>
+                    <a href="#">Paint & Wallpaper</a>
+                    <a href="#">Plumbing & Electrical</a>
+                </div>
+            </li>
+            <li class="dropdown">
+                Family
+                <div class="dropdown-content">
+                    <a href="#">Toys</a>
+                    <a href="#">Garden</a>
+                    <a href="#">Kitchen & Home</a>
+                    <a href="#">Pets</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="success-container">
+            <div class="success-box">
+                <div class="success-icon">&#10003;</div>
+                <h2>Tack för ditt köp!</h2>
+                <p>Din beställning har genomförts.</p>
+                <div class="order-details">
+                    <p><strong>Order-ID:</strong> <span id="order-id"></span></p>
+                    <p><strong>Totalt:</strong> <span id="order-total"></span></p>
+                    <p><strong>Betalningsmetod:</strong> <span id="order-payment"></span></p>
+                    <p><strong>Datum:</strong> <span id="order-date"></span></p>
+                </div>
+                <a href="index.html" class="back-btn">Tillbaka till butiken</a>
+            </div>
+        </div>
+    </main>
+
+    <!--FOOTER-->
+    <footer class="footer">
+        <p>MinStore Copyright 2026</p>
+    </footer>
+
+    <script>
+        // Load order details from localStorage
+        document.getElementById("order-id").textContent = localStorage.getItem("orderId") || "N/A";
+        document.getElementById("order-total").textContent = localStorage.getItem("orderTotal") || "N/A";
+        document.getElementById("order-date").textContent = localStorage.getItem("orderDate") || "N/A";
+
+        var payment = localStorage.getItem("orderPayment");
+        var paymentNames = { swish: "Swish", paypal: "PayPal", bank: "Banköverföring" };
+        document.getElementById("order-payment").textContent = paymentNames[payment] || payment || "N/A";
+    </script>
+</body>
+</html>
